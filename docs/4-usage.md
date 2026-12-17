@@ -2,7 +2,7 @@
 
 ## Used as redpesk RPM package
 
-When used as a redpesk RPM package, the service will not autostart and need to be start manually with the framework `afm-util`.
+When used as a redpesk RPM package, the service will not autostart and needs to be started manually with the framework `afm-util`.
 
 ```bash
 afmutil start redpak-binding
@@ -125,17 +125,17 @@ ON-REPLY 1:redpak/info: OK
 }
 ```
 
-## api's verb
+## API's verbs
 
 ### gettree
 
 * **definition**
-  Get the node tree with this children (-1 -> all tree)
+  Gets the node tree with its children (-1 -> all tree)
 * **arguments**
-  ```json {"redpath": "/path/to/node", "depth": int_depth}```
-  * `redpath`: can be optionnal and in that case return the tree from the root path
-  * `depth` [optionnal]: depth of the search
-* **exemple:**
+  ```json {"redpath": "/path/to/node", "depth": int_depth}```.
+  * `redpath`: can be optional and in that case returns the tree from the root path.
+  * `depth` [optionnal]: depth of the search.
+* **example:**
 
   ```bash
   redpak gettree {"redpath":"/var/redpak/test", "depth": -1}
@@ -212,10 +212,10 @@ ON-REPLY 1:redpak/info: OK
 ### getroot
 
 * **definition**
-  Get the redpath root for all Node.
+  Gets the redpath root of a node.
 * **arguments**
-  none
-* **exemple:**
+  none.
+* **example:**
 
   ```bash
   redpak getroot
@@ -233,12 +233,12 @@ ON-REPLY 1:redpak/info: OK
 ### getconfig
 
 * **definition**
-  Get the config of a Node.
+  Get the config of a node.
 * **arguments**
   ```json {"redpath": "/var/redpak/test", "merged": 1, "expand": 1} ```
-  * `merged` [optionnal]: 1 to have the ciinfg merged, 0 for the simple node config
-  * `expand` [optionnal]: 1 to expand env variable on config, 0 to not exapnd
-* **exemple:**
+  * `merged` [optionnal]: 1 to have the config merged, 0 for the simple node config.
+  * `expand` [optionnal]: 1 to expand env variable on config, 0 to not expand.
+* **example:**
 
   ```bash
   redpak getconfig {"redpath":"/var/redpak/test", "merged": 1, "expand": 1}
@@ -256,10 +256,10 @@ ON-REPLY 1:redpak/info: OK
 ### node/create
 
 * **definition**
-  Create a rednode by its redpath. It will use lib redwrap to create a node and copy a repo file into it.
+  Creates a rednode by its redpath. It will use lib redwrap to create a node and copy a repo file into it.
 * **arguments**
   ```json {"redpath": "/path/to/node", "repopath": "/path/to/redpesk.repo"}```
-* **exemple:**
+* **example:**
 
   ```bash
   redpak node/create {"redpath":"/var/redpak/test/test1", "repopath":"/home/devel/tmp/redpesk-core_bf3c02c6.repo"}
@@ -277,7 +277,7 @@ ON-REPLY 1:redpak/info: OK
 ### node/delete
 
 * **definition**
-  Delete a rednode by its redpath.
+  Deletes a rednode by its redpath.
 * **arguments**
   ```json {"redpath": "/path/to/node"}```
 * **exemple:**
@@ -297,10 +297,10 @@ ON-REPLY 1:redpak/info: OK
 
 ### app/install
 * **definition**
-  Install an app by app name in a node by redpath.
+  Installs an app by app name in a node by redpath.
 * **arguments**
   ```json {“redpath”: “/path/to/node”, “appname”:”name_app”}```
-* **exemple:**
+* **example:**
 
   ```bash
   redpak app/install {"redpath":"/var/redpak/test/helloworld", "appname":"strace"}
@@ -321,7 +321,7 @@ ON-REPLY 1:redpak/info: OK
   Update an app by app name in a node by redpath.
 * **arguments**
   ```json {“redpath”: “/path/to/node”, “appname”:”name_app”}```
-* **exemple:**
+* **example:**
 
   ```bash
   ```
@@ -329,10 +329,10 @@ ON-REPLY 1:redpak/info: OK
 ### app/remove
 
 * **definition**
-  Remove an app by app name in a node by redpath.
+  Removes an app by app name in a node by redpath.
 * **arguments**
   ```json {“redpath”: “/path/to/node”, “appname”:”name_app”}```
-* **exemple:**
+* **example:**
 
   ```bash
   redpak app/remove {"redpath":"/var/redpak/test/helloworld", "appname":"strace"}
@@ -350,10 +350,10 @@ ON-REPLY 1:redpak/info: OK
 ### app/list
 
 * **definition**
-  List app installed in a node by redpath.
+  Lists app installed in a node by redpath.
 * **arguments**
   ```json {“redpath”: “/path/to/node”}```
-* **exemple:**
+* **example:**
 
   ```bash
   redpak app/list {"redpath":"/var/redpak/test/helloworld"}

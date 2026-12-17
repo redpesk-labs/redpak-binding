@@ -1,13 +1,13 @@
 # Errata
 
-Some errors are already knows
+Some errors are already known.
 
 ## Cannot execute successively two app/cmd
 
-When a command from a verb's app finish it will be necessary to reload the binding. (**app/install**, **app/remove**, **app/update**).
+When a command from an app's verb finishes, it will be necessary to reload the binding. (**app/install**, **app/remove**, **app/update**).
 
 > **Example**:
-> app/install goes wrong because of a lake of node config, or the app already exists
+> app/install goes wrong because of a lack of node config, or because the app already exists
 >
 > logs: 
 > 
